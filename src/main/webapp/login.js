@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "&response_type=code" +                   // Solicita un "código" de autorización que luego se intercambiará por un token
         // URI a la que Strava redirigirá al usuario tras la autorización.
         // Debe coincidir exactamente con la configurada en la aplicación de Strava y en el StravaCallbackServlet.
-        "&redirect_uri=http://localhost:8080/FlowTrack/exchange_token" + 
+        "&redirect_uri=" + currentHost + "/FlowTrack/exchange_token" +
         // Define los permisos (scopes) que la aplicación necesita. En este caso, acceso de lectura a todas las actividades.
         "&scope=activity:read_all";
 
