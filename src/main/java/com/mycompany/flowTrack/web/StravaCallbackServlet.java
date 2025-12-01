@@ -72,6 +72,11 @@ public class StravaCallbackServlet extends HttpServlet {
             // 1. URL DE CALLBACK
             // Se utiliza la URL de la solicitud actual como la URI de redirección necesaria para el intercambio de tokens.
             String redirectUri = request.getRequestURL().toString();
+            String forwardedProto = request.getHeader("X-Forwarded-Proto");
+            if (forwardedProto != null && forwardedProto.equals("https")) {
+                redirectUri = redirectUri.replace("http:", "https:");
+            }
+            
             System.out.println("Intentando intercambiar token con URI: " + redirectUri);
             
             // 2. Intercambio de tokens
